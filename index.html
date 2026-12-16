@@ -4,90 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Conta Arrosticini</title>
-<meta name="theme-color" content="#b23a1e">
+<meta name="theme-color" content="#fff7ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arrosticini">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍢</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fff8f0; --card: #ffffff; --ink: #2b1d14; --muted: #8a7566;
-    --accent: #b23a1e; --accent-2: #e2672f; --line: #f0e2d4; --gold: #d9a521;
+    --bg: #fff7ef; --bg-2: #ffe9d6;
+    --card: rgba(255,255,255,.82); --ink: #2a1a10; --muted: #8b7262;
+    --line: rgba(120,70,30,.12);
+    --fire-1: #ff9a3c; --fire-2: #f0542a; --fire-3: #b8261a; --fire-shadow: #7d1b10;
+    --gold: #f2b632; --silver: #b9c2cc; --bronze: #d08a52;
+    --mine: rgba(240,84,42,.10);
+    --radius: 22px;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #1b1410; --card: #261c16; --ink: #f6ebe1; --muted: #b39d8c;
-      --line: #3a2c22; --accent: #e2672f; --accent-2: #f08a4b; }
+    :root {
+      --bg: #17110d; --bg-2: #2a1810;
+      --card: rgba(40,28,21,.85); --ink: #f8ece2; --muted: #b59c8a;
+      --line: rgba(255,200,160,.10); --mine: rgba(255,154,60,.14);
+    }
+    .logo { filter: invert(1); }
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
-  .logo { display: block; width: 200px; max-width: 70%; height: auto; margin: 0 auto 20px; }
-  @media (prefers-color-scheme: dark) { .logo { filter: invert(1); } }
-  h1 { font-size: 1.8rem; margin: 0 0 4px; text-align: center; }
-  .sub { text-align: center; color: var(--muted); margin: 0 0 24px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 20px; margin-bottom: 20px; }
-  label { display: block; font-weight: 600; margin-bottom: 8px; }
-  input { width: 100%; font-size: 1.1rem; padding: 12px 14px; border-radius: 10px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-  button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; }
-  .primary { width: 100%; margin-top: 12px; padding: 14px; font-size: 1.1rem; font-weight: 700;
-    background: var(--accent); color: #fff; }
-  .me { text-align: center; }
-  .me .name { font-weight: 700; font-size: 1.2rem; }
-  .me .change { background: none; color: var(--muted); text-decoration: underline; font-size: .9rem; }
-  .big { font-size: 4.5rem; font-weight: 800; line-height: 1; margin: 12px 0 4px;
-    font-variant-numeric: tabular-nums; }
-  .count-btn { width: 100%; padding: 26px; font-size: 1.5rem; font-weight: 800; color: #fff;
-    background: linear-gradient(180deg, var(--accent-2), var(--accent));
-    box-shadow: 0 6px 0 #7a2410; margin-top: 16px; transition: transform .05s; touch-action: manipulation; }
-  .count-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #7a2410; }
-  .undo { margin-top: 14px; background: none; color: var(--muted); border: 1px solid var(--line);
-    padding: 8px 14px; font-size: .95rem; }
-  h2 { font-size: 1.15rem; margin: 0 0 12px; display: flex; justify-content: space-between; }
-  h2 small { color: var(--muted); font-weight: 500; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--bg-2), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  main {
+    max-width: 520px; margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(150px + env(safe-area-inset-bottom));
+  }
+  body.no-bar main { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+
+  header { text-align: center; margin: 8px 0 20px; }
+  .logo { display: block; width: 180px; max-width: 60%; height: auto; margin: 0 auto 18px; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); font-weight: 900; margin: 0; letter-spacing: -.02em; line-height: 1.05; }
+  h1 span { background: linear-gradient(90deg, var(--fire-1), var(--fire-2) 60%, var(--fire-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--muted); margin: 6px 0 0; font-size: 1rem; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -18px rgba(120,50,10,.35); }
+
+  /* Login */
+  label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 1.05rem; }
+  input { width: 100%; font: inherit; font-size: 1.15rem; padding: 15px 16px; border-radius: 14px;
+    border: 2px solid var(--line); background: var(--bg); color: var(--ink); outline: none;
+    transition: border-color .15s; }
+  input:focus { border-color: var(--fire-2); }
+  button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
+  .primary { width: 100%; margin-top: 12px; padding: 16px; font-size: 1.15rem; font-weight: 800;
+    border-radius: 14px; color: #fff; background: linear-gradient(180deg, var(--fire-1), var(--fire-2)); }
+  .primary:active { filter: brightness(.95); }
+
+  /* Contatore personale */
+  .me { text-align: center; padding: 22px 20px 20px; position: relative; overflow: hidden; }
+  .me-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hello { font-size: 1rem; color: var(--muted); text-align: left; min-width: 0; }
+  .hello b { display: block; color: var(--ink); font-size: 1.25rem; font-weight: 800;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip { flex: none; background: var(--mine); color: var(--fire-2); font-weight: 700;
+    padding: 8px 12px; border-radius: 999px; font-size: .9rem; }
+  .ghost { flex: none; background: transparent; color: var(--muted); border: 1px solid var(--line);
+    padding: 8px 12px; border-radius: 999px; font-size: .9rem; }
+  .big { font-size: clamp(5rem, 28vw, 7.5rem); font-weight: 900; line-height: 1; margin: 18px 0 2px;
+    font-variant-numeric: tabular-nums; letter-spacing: -.04em;
+    background: linear-gradient(180deg, var(--fire-1), var(--fire-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .big-label { color: var(--muted); font-size: 1rem; }
+  .rank-line { margin-top: 14px; font-weight: 600; min-height: 1.4em; }
+  .err { color: var(--fire-2); text-align: center; margin: 10px 0 0; font-weight: 600; }
+
+  /* Classifica */
+  h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 12px; display: flex;
+    justify-content: space-between; align-items: baseline; }
+  h2 small { color: var(--muted); font-weight: 600; font-size: .95rem; }
   ol { list-style: none; padding: 0; margin: 0; }
-  li { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-top: 1px solid var(--line); }
-  li:first-child { border-top: 0; }
-  li .pos { width: 28px; text-align: center; font-weight: 700; color: var(--muted); }
-  li .who { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  li .n { font-weight: 800; font-variant-numeric: tabular-nums; }
-  li.mine { background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 8px; }
-  .empty, .err { color: var(--muted); text-align: center; margin: 8px 0; }
-  .err { color: var(--accent); }
-  .hidden { display: none; }
-  .pop { animation: pop .25s ease-out; }
-  @keyframes pop { 50% { transform: scale(1.15); } }
+  li { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 10px;
+    border-radius: 14px; margin-top: 6px; overflow: hidden; }
+  li .bar { position: absolute; inset: 0 auto 0 0; background: var(--mine); border-radius: 14px;
+    transition: width .5s cubic-bezier(.2,.8,.2,1); z-index: 0; }
+  li > :not(.bar) { position: relative; z-index: 1; }
+  li .pos { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    font-weight: 800; font-size: .95rem; color: var(--muted); background: var(--line); }
+  li:nth-child(1) .pos { background: var(--gold); color: #5a3d00; }
+  li:nth-child(2) .pos { background: var(--silver); color: #2f3a45; }
+  li:nth-child(3) .pos { background: var(--bronze); color: #4a2408; }
+  li .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-weight: 600; font-size: 1.05rem; }
+  li .n { font-weight: 900; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  li.mine { outline: 2px solid var(--fire-2); outline-offset: -2px; }
+  li.mine .who::after { content: " (tu)"; color: var(--muted); font-weight: 400; }
+  .empty { color: var(--muted); text-align: center; margin: 14px 0 6px; }
+
+  /* Barra fissa in basso */
+  .bar-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, var(--bg) 35%); }
+  .bar-inner { max-width: 520px; margin: 0 auto; display: flex; gap: 10px; align-items: stretch; }
+  .undo { flex: none; width: 68px; border-radius: 20px; background: var(--card); color: var(--muted);
+    border: 1px solid var(--line); font-size: 1.3rem; font-weight: 800;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .undo:active { transform: scale(.96); }
+  .count-btn { flex: 1; padding: 22px 16px; border-radius: 20px; color: #fff;
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem); font-weight: 900; letter-spacing: .01em;
+    background: linear-gradient(180deg, var(--fire-1), var(--fire-2) 55%, var(--fire-3));
+    box-shadow: 0 7px 0 var(--fire-shadow), 0 16px 30px -10px rgba(200,60,20,.6);
+    transition: transform .06s, box-shadow .06s; user-select: none; -webkit-user-select: none; }
+  .count-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--fire-shadow), 0 8px 18px -10px rgba(200,60,20,.6); }
+
+  .hidden { display: none !important; }
+  .pop { animation: pop .28s ease-out; }
+  @keyframes pop { 40% { transform: scale(1.12); } }
+
+  /* Spiedino che vola */
+  .fly { position: fixed; z-index: 20; pointer-events: none; font-size: 2rem;
+    animation: fly .8s ease-out forwards; }
+  @keyframes fly {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(.8) rotate(0); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -180px) scale(1.3) rotate(var(--rot)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pop, .fly { animation: none; } .fly { display: none; }
+  }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 8px; }
 </style>
 </head>
-<body>
+<body class="no-bar">
 <main>
-  <img class="logo" src="logo.png" alt="Intellitronika">
-  <h1>🍢 Conta Arrosticini</h1>
-  <p class="sub">Chi ne mangia di più?</p>
+  <header>
+    <img class="logo" src="logo.png" alt="Intellitronika" width="256" height="35">
+    <h1>Conta <span>Arrosticini</span> 🍢</h1>
+    <p class="sub">Chi ne mangia di più?</p>
+  </header>
 
   <section id="login" class="card">
     <form id="loginForm">
-      <label for="nameInput">Il tuo nome</label>
-      <input id="nameInput" maxlength="30" autocomplete="nickname" placeholder="es. Roberto" required>
-      <button class="primary" type="submit">Entra</button>
+      <label for="nameInput">Come ti chiami?</label>
+      <input id="nameInput" maxlength="30" autocomplete="nickname" autocapitalize="words"
+             enterkeyhint="go" placeholder="es. Roberto" required>
+      <button class="primary" type="submit">Inizia a contare</button>
     </form>
   </section>
 
   <section id="counter" class="card me hidden">
-    <div>Ciao <span class="name" id="meName"></span>
-      <button class="change" id="changeBtn" type="button">cambia</button></div>
+    <div class="me-top">
+      <div class="hello">Ciao<b id="meName"></b></div>
+      <button class="ghost" id="changeBtn" type="button">Cambia nome</button>
+    </div>
     <div class="big" id="meCount">0</div>
-    <div class="sub" style="margin:0">arrosticini mangiati</div>
-    <button class="count-btn" id="addBtn" type="button">+1 ARROSTICINO 🍢</button>
-    <button class="undo" id="undoBtn" type="button">−1 annulla</button>
+    <div class="big-label">arrosticini mangiati</div>
+    <div class="rank-line" id="rankLine"></div>
     <p class="err hidden" id="meErr"></p>
   </section>
 
   <section class="card">
     <h2>Classifica <small id="total"></small></h2>
     <ol id="board"></ol>
-    <p class="empty" id="boardEmpty">Ancora nessun arrosticino…</p>
+    <p class="empty" id="boardEmpty">Ancora nessun arrosticino… la brace è pronta 🔥</p>
   </section>
+  <footer>Si aggiorna in automatico</footer>
 </main>
+
+<div class="bar-bottom hidden" id="actions">
+  <div class="bar-inner">
+    <button class="undo" id="undoBtn" type="button" aria-label="Togli un arrosticino">−1</button>
+    <button class="count-btn" id="addBtn" type="button">+1 Arrosticino 🍢</button>
+  </div>
+</div>
 
 <script>
 const SUPABASE_URL = "https://ecrknwwinnkwdwngkois.supabase.co";
@@ -95,12 +193,14 @@ const SUPABASE_KEY = "sb_publishable_gjYkeu4Hbq_H8Qk7f8fI3Q_3jrkX5Xr";
 const H = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
 const $ = id => document.getElementById(id);
 
-let me = null;
+let me = null, pending = 0;
 try { me = localStorage.getItem("arrosticini_name"); } catch (e) {}
 
 function show() {
   $("login").classList.toggle("hidden", !!me);
   $("counter").classList.toggle("hidden", !me);
+  $("actions").classList.toggle("hidden", !me);
+  document.body.classList.toggle("no-bar", !me);
   if (me) $("meName").textContent = me;
 }
 
@@ -108,30 +208,55 @@ async function load() {
   try {
     const r = await fetch(SUPABASE_URL + "/rest/v1/arrosticini_counts?select=name,count&order=count.desc,updated_at.asc", { headers: H });
     if (!r.ok) throw new Error();
-    render(await r.json());
+    const rows = await r.json();
+    if (!pending) render(rows);
   } catch (e) { /* riprova al prossimo giro */ }
 }
 
 function render(rows) {
+  rows = rows.filter(r => r.count > 0);
   const board = $("board");
   board.innerHTML = "";
-  let total = 0, mine = 0;
-  rows.filter(r => r.count > 0).forEach((r, i) => {
+  const max = rows.length ? rows[0].count : 1;
+  let total = 0, myPos = 0, mine = 0;
+  rows.forEach((r, i) => {
     total += r.count;
+    const isMe = me && r.name === me;
+    if (isMe) { myPos = i + 1; mine = r.count; }
     const li = document.createElement("li");
-    if (me && r.name.toLowerCase() === me.toLowerCase()) li.className = "mine";
-    const medal = ["🥇", "🥈", "🥉"][i] || (i + 1);
-    li.innerHTML = '<span class="pos"></span><span class="who"></span><span class="n"></span>';
-    li.children[0].textContent = medal;
-    li.children[1].textContent = r.name;
-    li.children[2].textContent = r.count;
+    if (isMe) li.className = "mine";
+    li.innerHTML = '<span class="bar"></span><span class="pos"></span><span class="who"></span><span class="n"></span>';
+    li.children[0].style.width = Math.max(6, r.count / max * 100) + "%";
+    li.children[1].textContent = i + 1;
+    li.children[2].textContent = r.name;
+    li.children[3].textContent = r.count;
     board.appendChild(li);
   });
-  const mineRow = rows.find(r => me && r.name === me);
-  if (mineRow) mine = mineRow.count;
-  $("boardEmpty").classList.toggle("hidden", total > 0);
-  $("total").textContent = total ? "totale: " + total + " 🍢" : "";
-  if (me) $("meCount").textContent = mine;
+  $("boardEmpty").classList.toggle("hidden", rows.length > 0);
+  $("total").textContent = total ? total + " in tutto" : "";
+  if (me) {
+    $("meCount").textContent = mine;
+    let msg = "Premi il pulsante a ogni arrosticino!";
+    if (myPos === 1 && rows.length > 1) msg = "👑 Sei in testa alla classifica!";
+    else if (myPos === 1) msg = "🔥 Hai aperto le danze!";
+    else if (myPos > 1) {
+      const gap = rows[myPos - 2].count - mine;
+      msg = "Sei " + myPos + "° · ti mancano " + (gap + 1) + " per superare " + rows[myPos - 2].name;
+    }
+    $("rankLine").textContent = msg;
+  }
+}
+
+function flyFrom(btn) {
+  const b = btn.getBoundingClientRect();
+  const s = document.createElement("span");
+  s.className = "fly"; s.textContent = "🍢";
+  s.style.left = (b.left + b.width / 2) + "px";
+  s.style.top = (b.top - 10) + "px";
+  s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+  s.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 850);
 }
 
 async function add(delta) {
@@ -140,7 +265,8 @@ async function add(delta) {
   const el = $("meCount");
   el.textContent = Math.max(0, (+el.textContent || 0) + delta);
   el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
-  if (delta > 0 && navigator.vibrate) navigator.vibrate(30);
+  if (delta > 0) { flyFrom($("addBtn")); if (navigator.vibrate) navigator.vibrate(25); }
+  pending++;
   try {
     const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/arrosticini_add", {
       method: "POST", headers: H, body: JSON.stringify({ p_name: me, p_delta: delta })
@@ -149,6 +275,8 @@ async function add(delta) {
   } catch (e) {
     $("meErr").textContent = "Connessione assente, riprova.";
     $("meErr").classList.remove("hidden");
+  } finally {
+    pending--;
   }
   load();
 }
@@ -159,6 +287,7 @@ $("loginForm").addEventListener("submit", e => {
   if (!v) return;
   me = v.slice(0, 30);
   try { localStorage.setItem("arrosticini_name", me); } catch (e) {}
+  $("nameInput").blur();
   show(); load();
 });
 $("changeBtn").addEventListener("click", () => {
@@ -168,6 +297,7 @@ $("changeBtn").addEventListener("click", () => {
 });
 $("addBtn").addEventListener("click", () => add(1));
 $("undoBtn").addEventListener("click", () => add(-1));
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 
 show(); load();
 setInterval(() => { if (!document.hidden) load(); }, 3000);
