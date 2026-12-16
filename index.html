@@ -3,218 +3,220 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Conta Arrosticini</title>
-<meta name="theme-color" content="#fff7ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17110d" media="(prefers-color-scheme: dark)">
+<meta name="build" content="2026-12-16-4">
+<title>Arrosticini · Intellitronika</title>
+<meta name="theme-color" content="#f3ead9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Arrosticini">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍢</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-45 32 32)'%3E%3Crect x='2' y='30.5' width='60' height='3' rx='1.5' fill='%23c9a06a'/%3E%3Crect x='14' y='25' width='8' height='14' rx='1.5' fill='%237a3317'/%3E%3Crect x='22.5' y='26' width='4' height='12' rx='1' fill='%23efd6ad'/%3E%3Crect x='27' y='25' width='8' height='14' rx='1.5' fill='%238c3c1b'/%3E%3Crect x='35.5' y='25' width='8' height='14' rx='1.5' fill='%237a3317'/%3E%3Crect x='44' y='26' width='4' height='12' rx='1' fill='%23efd6ad'/%3E%3Crect x='48.5' y='25' width='7' height='14' rx='1.5' fill='%238c3c1b'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fff7ef; --bg-2: #ffe9d6;
-    --card: rgba(255,255,255,.82); --ink: #2a1a10; --muted: #8b7262;
-    --line: rgba(120,70,30,.12);
-    --fire-1: #ff9a3c; --fire-2: #f0542a; --fire-3: #b8261a; --fire-shadow: #7d1b10;
-    --gold: #f2b632; --silver: #b9c2cc; --bronze: #d08a52;
-    --mine: rgba(240,84,42,.10);
-    --radius: 22px;
+    --paper: #f3ead9; --sheet: #fbf6ec; --ink: #1f1915; --soft: #6f6258;
+    --rule: #1f1915; --hair: #d9ccb6;
+    --red: #c8361f; --red-dark: #8f2412;
+    --meat: #7a3317; --fat: #efd6ad; --wood: #c9a06a;
+    --mine: #f6dcc9;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #17110d; --bg-2: #2a1810;
-      --card: rgba(40,28,21,.85); --ink: #f8ece2; --muted: #b59c8a;
-      --line: rgba(255,200,160,.10); --mine: rgba(255,154,60,.14);
+      --paper: #1c1714; --sheet: #26201b; --ink: #f1e7d8; --soft: #a99a8a;
+      --rule: #f1e7d8; --hair: #3d342d; --mine: #3b2419;
     }
     .logo { filter: invert(1); }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    background:
-      radial-gradient(120% 60% at 50% -10%, var(--bg-2), transparent 70%),
-      var(--bg);
-    background-attachment: fixed;
-    color: var(--ink);
-    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overscroll-behavior-y: none;
-  }
-  main {
-    max-width: 520px; margin: 0 auto;
-    padding: calc(16px + env(safe-area-inset-top)) 16px calc(150px + env(safe-area-inset-bottom));
-  }
-  body.no-bar main { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+  html, body { margin: 0; }
+  body { background: var(--paper); color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 100;
+    -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+  main { max-width: 500px; margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom)); }
+  body.no-bar main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -.15em; }
 
-  header { text-align: center; margin: 8px 0 20px; }
-  .logo { display: block; width: 180px; max-width: 60%; height: auto; margin: 0 auto 18px; }
-  h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); font-weight: 900; margin: 0; letter-spacing: -.02em; line-height: 1.05; }
-  h1 span { background: linear-gradient(90deg, var(--fire-1), var(--fire-2) 60%, var(--fire-3));
-    -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { color: var(--muted); margin: 6px 0 0; font-size: 1rem; }
+  header { padding: 6px 0 14px; border-bottom: 3px solid var(--rule); margin-bottom: 18px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .logo { width: 140px; height: auto; display: block; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: clamp(2.3rem, 12vw, 3.2rem); line-height: .88; font-weight: 900;
+    font-stretch: 70%; font-variation-settings: "wdth" 66; text-transform: uppercase; letter-spacing: -.01em; }
+  .stamp { flex: none; width: 66px; height: 66px; color: var(--ink); }
 
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px; margin-bottom: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 10px 30px -18px rgba(120,50,10,.35); }
+  .box { background: var(--sheet); border: 2px solid var(--rule); border-radius: 6px;
+    padding: 18px; margin-bottom: 18px; }
 
-  /* Login */
-  label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 1.05rem; }
-  input { width: 100%; font: inherit; font-size: 1.15rem; padding: 15px 16px; border-radius: 14px;
-    border: 2px solid var(--line); background: var(--bg); color: var(--ink); outline: none;
-    transition: border-color .15s; }
-  input:focus { border-color: var(--fire-2); }
-  button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
-  .primary { width: 100%; margin-top: 12px; padding: 16px; font-size: 1.15rem; font-weight: 800;
-    border-radius: 14px; color: #fff; background: linear-gradient(180deg, var(--fire-1), var(--fire-2)); }
-  .primary:active { filter: brightness(.95); }
+  label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 1.05rem; }
+  input { width: 100%; font: inherit; font-size: 1.15rem; padding: 14px; border-radius: 4px;
+    border: 2px solid var(--rule); background: var(--paper); color: var(--ink); outline: none; }
+  input:focus { border-color: var(--red); }
+  button { font: inherit; cursor: pointer; touch-action: manipulation; color: inherit; }
+  .primary { width: 100%; margin-top: 12px; padding: 15px; font-size: 1.1rem; font-weight: 800;
+    border: 2px solid var(--rule); border-radius: 4px; background: var(--red); color: #fff;
+    box-shadow: 3px 3px 0 var(--rule); }
+  .primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--rule); }
+  .hint { color: var(--soft); font-size: .92rem; margin: 10px 0 0; }
 
-  /* Contatore personale */
-  .me { text-align: center; padding: 22px 20px 20px; position: relative; overflow: hidden; }
   .me-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .hello { font-size: 1rem; color: var(--muted); text-align: left; min-width: 0; }
-  .hello b { display: block; color: var(--ink); font-size: 1.25rem; font-weight: 800;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .chip { flex: none; background: var(--mine); color: var(--fire-2); font-weight: 700;
-    padding: 8px 12px; border-radius: 999px; font-size: .9rem; }
-  .ghost { flex: none; background: transparent; color: var(--muted); border: 1px solid var(--line);
-    padding: 8px 12px; border-radius: 999px; font-size: .9rem; }
-  .big { font-size: clamp(5rem, 28vw, 7.5rem); font-weight: 900; line-height: 1; margin: 18px 0 2px;
-    font-variant-numeric: tabular-nums; letter-spacing: -.04em;
-    background: linear-gradient(180deg, var(--fire-1), var(--fire-3));
-    -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .big-label { color: var(--muted); font-size: 1rem; }
-  .rank-line { margin-top: 14px; font-weight: 600; min-height: 1.4em; }
-  .err { color: var(--fire-2); text-align: center; margin: 10px 0 0; font-weight: 600; }
+  .who-am-i { min-width: 0; font-size: 1.15rem; font-weight: 800; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap; }
+  .link { flex: none; background: none; border: 0; color: var(--soft); text-decoration: underline;
+    text-underline-offset: 3px; font-size: .92rem; padding: 6px 0; }
+  .score { display: flex; align-items: baseline; gap: 12px; margin: 10px 0 2px; }
+  .big { font-size: clamp(5.2rem, 30vw, 7.5rem); font-weight: 900; line-height: .85;
+    font-variation-settings: "wdth" 62; font-variant-numeric: tabular-nums; color: var(--red); }
+  .big-label { font-weight: 700; color: var(--soft); line-height: 1.2; }
+  .rank-line { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--hair);
+    font-weight: 600; min-height: 1.3em; }
+  .err { color: var(--red); margin: 10px 0 0; font-weight: 700; }
 
-  /* Classifica */
-  h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 12px; display: flex;
-    justify-content: space-between; align-items: baseline; }
-  h2 small { color: var(--muted); font-weight: 600; font-size: .95rem; }
-  ol { list-style: none; padding: 0; margin: 0; }
-  li { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 10px;
-    border-radius: 14px; margin-top: 6px; overflow: hidden; }
-  li .bar { position: absolute; inset: 0 auto 0 0; background: var(--mine); border-radius: 14px;
-    transition: width .5s cubic-bezier(.2,.8,.2,1); z-index: 0; }
-  li > :not(.bar) { position: relative; z-index: 1; }
-  li .pos { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%;
-    font-weight: 800; font-size: .95rem; color: var(--muted); background: var(--line); }
-  li:nth-child(1) .pos { background: var(--gold); color: #5a3d00; }
-  li:nth-child(2) .pos { background: var(--silver); color: #2f3a45; }
-  li:nth-child(3) .pos { background: var(--bronze); color: #4a2408; }
-  li .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    font-weight: 600; font-size: 1.05rem; }
-  li .n { font-weight: 900; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
-  li.mine { outline: 2px solid var(--fire-2); outline-offset: -2px; }
-  li.mine .who::after { content: " (tu)"; color: var(--muted); font-weight: 400; }
-  .empty { color: var(--muted); text-align: center; margin: 14px 0 6px; }
+  h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
+    letter-spacing: .06em; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 small { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--soft); font-size: .95rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-top: 1px solid var(--hair); }
+  li:first-child { border-top: 0; }
+  li .pos { width: 26px; flex: none; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--soft);
+    font-variation-settings: "wdth" 70; font-size: 1.15rem; }
+  li:first-child .pos { color: var(--red); }
+  li .who { flex: 1; min-width: 0; }
+  li .who span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+  li .skewers { display: block; height: 4px; margin-top: 5px; border-radius: 2px; background: var(--meat);
+    opacity: .8; transition: width .5s ease; min-width: 4px; }
+  li .n { font-weight: 900; font-size: 1.35rem; font-variant-numeric: tabular-nums;
+    font-variation-settings: "wdth" 70; }
+  li.mine { background: var(--mine); border-radius: 4px; }
+  li.mine .who span::after { content: " · tu"; color: var(--soft); font-weight: 500; }
+  .empty { color: var(--soft); margin: 10px 0 4px; }
 
-  /* Barra fissa in basso */
-  .bar-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, transparent, var(--bg) 35%); }
-  .bar-inner { max-width: 520px; margin: 0 auto; display: flex; gap: 10px; align-items: stretch; }
-  .undo { flex: none; width: 68px; border-radius: 20px; background: var(--card); color: var(--muted);
-    border: 1px solid var(--line); font-size: 1.3rem; font-weight: 800;
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  .undo:active { transform: scale(.96); }
-  .count-btn { flex: 1; padding: 22px 16px; border-radius: 20px; color: #fff;
-    font-size: clamp(1.25rem, 5.5vw, 1.5rem); font-weight: 900; letter-spacing: .01em;
-    background: linear-gradient(180deg, var(--fire-1), var(--fire-2) 55%, var(--fire-3));
-    box-shadow: 0 7px 0 var(--fire-shadow), 0 16px 30px -10px rgba(200,60,20,.6);
-    transition: transform .06s, box-shadow .06s; user-select: none; -webkit-user-select: none; }
-  .count-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--fire-shadow), 0 8px 18px -10px rgba(200,60,20,.6); }
+  .tomato-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--rule);
+    background: var(--sheet); display: grid; place-items: center; padding: 0; }
+  .tomato-btn svg { width: 24px; height: 24px; }
+  .tomato-btn:active { transform: scale(.88); }
+  .tomato-btn:disabled { opacity: .35; }
+  li.hit { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
+
+  .bar-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--paper);
+    border-top: 3px solid var(--rule); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .bar-inner { max-width: 500px; margin: 0 auto; display: flex; gap: 10px; }
+  .undo { flex: none; width: 64px; border: 2px solid var(--rule); border-radius: 4px; background: var(--sheet);
+    font-weight: 900; font-size: 1.2rem; }
+  .undo:active { transform: translate(1px, 1px); }
+  .count-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px 12px; border: 2px solid var(--rule); border-radius: 4px; background: var(--red); color: #fff;
+    font-size: 1.3rem; font-weight: 900; text-transform: uppercase; letter-spacing: .02em;
+    font-variation-settings: "wdth" 80; box-shadow: 4px 4px 0 var(--rule);
+    user-select: none; -webkit-user-select: none; }
+  .count-btn svg { width: 34px; height: 34px; }
+  .count-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--rule); }
 
   .hidden { display: none !important; }
-  .pop { animation: pop .28s ease-out; }
-  @keyframes pop { 40% { transform: scale(1.12); } }
-
-  /* Spiedino che vola */
-  .fly { position: fixed; z-index: 20; pointer-events: none; font-size: 2rem;
-    animation: fly .8s ease-out forwards; }
+  .bump { animation: bump .22s ease-out; }
+  @keyframes bump { 45% { transform: translateY(-6px); } }
+  .fly { position: fixed; z-index: 20; pointer-events: none; width: 44px; height: 44px;
+    animation: fly .75s ease-out forwards; }
   @keyframes fly {
-    0% { opacity: 1; transform: translate(-50%, 0) scale(.8) rotate(0); }
-    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -180px) scale(1.3) rotate(var(--rot)); }
+    from { opacity: 1; transform: translate(-50%, 0) rotate(0); }
+    to { opacity: 0; transform: translate(calc(-50% + var(--dx)), -170px) rotate(var(--rot)); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .pop, .fly { animation: none; } .fly { display: none; }
-  }
-  /* Pomodori */
-  .tomato-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.35rem;
-    background: var(--card); border: 1px solid var(--line); display: grid; place-items: center;
-    transition: transform .1s; }
-  .tomato-btn:active { transform: scale(.85); }
-  .tomato-btn:disabled { opacity: .4; }
-  li.hit { animation: shake .4s; }
-  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
-  .throw { position: fixed; z-index: 30; pointer-events: none; font-size: 2.4rem; left: 0; top: 0;
-    transition: transform .45s cubic-bezier(.3,.1,.5,1); will-change: transform; }
+  .throw { position: fixed; z-index: 30; pointer-events: none; left: 0; top: 0; width: 38px; height: 38px;
+    transition: transform .45s cubic-bezier(.3,.1,.5,1); }
 
   .splat-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
     overflow: hidden; touch-action: none; }
-  .splat-overlay .incoming { position: absolute; left: 50%; top: 50%; font-size: 5rem;
+  .splat-overlay .incoming { position: absolute; left: 50%; top: 50%; width: 90px; height: 90px;
     animation: incoming .32s cubic-bezier(.5,0,1,.6) forwards; }
   @keyframes incoming {
-    from { transform: translate(-50%, -50%) translateY(-70vh) scale(.4) rotate(-120deg); }
-    to   { transform: translate(-50%, -50%) scale(2.2) rotate(0); }
+    from { transform: translate(-50%, -50%) translateY(-70vh) scale(.5) rotate(-140deg); }
+    to   { transform: translate(-50%, -50%) scale(2.4) rotate(0); }
   }
-  .splat-overlay svg { position: absolute; width: 170vmax; height: 170vmax; left: 50%; top: 50%;
+  .splat-overlay .blob { position: absolute; width: 170vmax; height: 170vmax; left: 50%; top: 50%;
     transform: translate(-50%, -50%) scale(0); opacity: 0;
     animation: splat .35s .3s cubic-bezier(.2,1.6,.4,1) forwards; }
   @keyframes splat { to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
   .splat-overlay .msg { position: relative; z-index: 2; color: #fff; text-align: center; padding: 0 24px;
-    font-weight: 900; font-size: clamp(2.2rem, 12vw, 3.4rem); line-height: 1.1;
-    text-shadow: 0 3px 0 rgba(90,0,0,.5); opacity: 0; animation: msg .25s .5s forwards; }
-  .splat-overlay .msg small { display: block; font-size: .55em; font-weight: 600; margin-top: 8px; opacity: .9; }
+    font-weight: 900; font-size: clamp(2.6rem, 15vw, 4rem); line-height: .95; text-transform: uppercase;
+    font-variation-settings: "wdth" 66; opacity: 0; animation: msg .25s .5s forwards; }
+  .splat-overlay .msg small { display: block; font-size: .38em; font-weight: 700; margin-top: 10px;
+    text-transform: none; font-variation-settings: "wdth" 100; line-height: 1.25; }
   @keyframes msg { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
   .splat-overlay.leaving { animation: drip .6s ease-in forwards; }
   @keyframes drip { to { transform: translateY(40vh) scaleY(1.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fly, .bump { animation: none; } .fly { display: none; } }
 
-  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 8px; }
+  footer { color: var(--soft); font-size: .85rem; text-align: center; }
 </style>
 </head>
 <body class="no-bar">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 64 64">
+    <g transform="rotate(-45 32 32)">
+      <rect x="1" y="30.6" width="62" height="2.8" rx="1.4" fill="#c9a06a"/>
+      <rect x="13" y="24.5" width="8.5" height="15" rx="1.6" fill="#7a3317"/>
+      <rect x="21.8" y="25.8" width="3.8" height="12.4" rx="1" fill="#efd6ad"/>
+      <rect x="26" y="24.5" width="8.5" height="15" rx="1.6" fill="#8c3c1b"/>
+      <rect x="34.8" y="24.5" width="8.5" height="15" rx="1.6" fill="#7a3317"/>
+      <rect x="43.6" y="25.8" width="3.8" height="12.4" rx="1" fill="#efd6ad"/>
+      <rect x="47.8" y="24.5" width="7.5" height="15" rx="1.6" fill="#8c3c1b"/>
+      <path d="M15 27.5h5M28 28h5M37 27.5h4.5M49.5 28h4M15.5 35.5h4.5M28.5 36h4.5M37 35.5h5M49.5 36h4"
+            stroke="#3e1709" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </symbol>
+  <symbol id="tom" viewBox="0 0 32 32">
+    <ellipse cx="16" cy="18" rx="13" ry="11.5" fill="#d8321f"/>
+    <ellipse cx="11" cy="14" rx="3.5" ry="2" fill="#fff" opacity=".25" transform="rotate(-30 11 14)"/>
+    <path d="M16 7.5l2.4-3.2.4 3.6 3.6-.8-2.6 2.8 3 1.6-3.8.4L16 9.5l-3 2.4-3.8-.4 3-1.6-2.6-2.8 3.6.8.4-3.6z" fill="#3f8a2e"/>
+  </symbol>
+</svg>
+
 <main>
   <header>
-    <img class="logo" src="logo.png" alt="Intellitronika" width="256" height="35">
-    <h1>Conta <span>Arrosticini</span> 🍢</h1>
-    <p class="sub">Chi ne mangia di più?</p>
+    <div>
+      <img class="logo" src="logo.png" alt="Intellitronika" width="256" height="35">
+      <h1>Conta<br>arrosticini</h1>
+    </div>
+    <svg class="stamp" aria-hidden="true"><use href="#arr"/></svg>
   </header>
 
-  <section id="login" class="card">
+  <section id="login" class="box">
     <form id="loginForm">
-      <label for="nameInput">Come ti chiami?</label>
+      <label for="nameInput">Nome</label>
       <input id="nameInput" maxlength="30" autocomplete="nickname" autocapitalize="words"
-             enterkeyhint="go" placeholder="es. Roberto" required>
-      <button class="primary" type="submit">Inizia a contare</button>
+             enterkeyhint="go" placeholder="Come ti chiamano a tavola" required>
+      <button class="primary" type="submit">Entra</button>
+      <p class="hint">Usa sempre lo stesso nome: è quello che vedono gli altri in classifica.</p>
     </form>
   </section>
 
-  <section id="counter" class="card me hidden">
+  <section id="counter" class="box hidden">
     <div class="me-top">
-      <div class="hello">Ciao<b id="meName"></b></div>
-      <button class="ghost" id="changeBtn" type="button">Cambia nome</button>
+      <div class="who-am-i" id="meName"></div>
+      <button class="link" id="changeBtn" type="button">non sono io</button>
     </div>
-    <div class="big" id="meCount">0</div>
-    <div class="big-label">arrosticini mangiati</div>
-    <div class="rank-line" id="rankLine"></div>
+    <div class="score">
+      <div class="big" id="meCount">0</div>
+      <div class="big-label">arrosticini<br>finora</div>
+    </div>
+    <p class="rank-line" id="rankLine"></p>
     <p class="err hidden" id="meErr"></p>
   </section>
 
-  <section class="card">
+  <section class="box">
     <h2>Classifica <small id="total"></small></h2>
     <ol id="board"></ol>
-    <p class="empty" id="boardEmpty">Ancora nessun arrosticino… la brace è pronta 🔥</p>
+    <p class="empty" id="boardEmpty">Nessuno ha ancora iniziato.</p>
   </section>
-  <footer>Si aggiorna in automatico</footer>
+  <footer>Tocca il pomodoro accanto a un nome per tirarglielo.</footer>
 </main>
 
 <div class="bar-bottom hidden" id="actions">
   <div class="bar-inner">
     <button class="undo" id="undoBtn" type="button" aria-label="Togli un arrosticino">−1</button>
-    <button class="count-btn" id="addBtn" type="button">+1 Arrosticino 🍢</button>
+    <button class="count-btn" id="addBtn" type="button"><svg aria-hidden="true"><use href="#arr"/></svg>Uno in più</button>
   </div>
 </div>
 
@@ -222,10 +224,21 @@
 const SUPABASE_URL = "https://ecrknwwinnkwdwngkois.supabase.co";
 const SUPABASE_KEY = "sb_publishable_gjYkeu4Hbq_H8Qk7f8fI3Q_3jrkX5Xr";
 const H = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
+const BUILD = document.querySelector('meta[name="build"]').content;
 const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const svgUse = (id, cls) => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  if (cls) s.setAttribute("class", cls);
+  s.innerHTML = `<use href="#${id}"/>`;
+  return s;
+};
 
-let me = null, pending = 0;
-try { me = localStorage.getItem("arrosticini_name"); } catch (e) {}
+let me = store.get("arrosticini_name"), pending = 0;
 
 function show() {
   $("login").classList.toggle("hidden", !!me);
@@ -237,11 +250,11 @@ function show() {
 
 async function load() {
   try {
-    const r = await fetch(SUPABASE_URL + "/rest/v1/arrosticini_counts?select=name,count&order=count.desc,updated_at.asc", { headers: H });
+    const r = await fetch(SUPABASE_URL + "/rest/v1/arrosticini_counts?select=name,count&order=count.desc,updated_at.asc", { headers: H, cache: "no-store" });
     if (!r.ok) throw new Error();
     const rows = await r.json();
     if (!pending) render(rows);
-  } catch (e) { /* riprova al prossimo giro */ }
+  } catch (e) {}
 }
 
 function render(rows) {
@@ -256,31 +269,32 @@ function render(rows) {
     if (isMe) { myPos = i + 1; mine = r.count; }
     const li = document.createElement("li");
     if (isMe) li.className = "mine";
-    li.innerHTML = '<span class="bar"></span><span class="pos"></span><span class="who"></span><span class="n"></span>';
-    li.children[0].style.width = Math.max(6, r.count / max * 100) + "%";
-    li.children[1].textContent = i + 1;
-    li.children[2].textContent = r.name;
-    li.children[3].textContent = r.count;
-    li.dataset.name = r.name;
+    li.innerHTML = '<span class="pos"></span><span class="who"><span></span><i class="skewers"></i></span><span class="n"></span>';
+    li.querySelector(".pos").textContent = i + 1;
+    li.querySelector(".who span").textContent = r.name;
+    li.querySelector(".skewers").style.width = (r.count / max * 100) + "%";
+    li.querySelector(".n").textContent = r.count;
     if (me && !isMe) {
       const t = document.createElement("button");
-      t.type = "button"; t.className = "tomato-btn"; t.textContent = "🍅";
+      t.type = "button"; t.className = "tomato-btn";
       t.setAttribute("aria-label", "Tira un pomodoro a " + r.name);
+      t.appendChild(svgUse("tom"));
+      t.disabled = cooldown;
       t.addEventListener("click", () => throwTomato(r.name, t));
       li.appendChild(t);
     }
     board.appendChild(li);
   });
   $("boardEmpty").classList.toggle("hidden", rows.length > 0);
-  $("total").textContent = total ? total + " in tutto" : "";
+  $("total").textContent = total ? total + " in totale" : "";
   if (me) {
     $("meCount").textContent = mine;
-    let msg = "Premi il pulsante a ogni arrosticino!";
-    if (myPos === 1 && rows.length > 1) msg = "👑 Sei in testa alla classifica!";
-    else if (myPos === 1) msg = "🔥 Hai aperto le danze!";
+    let msg = "Ogni volta che ne finisci uno, premi il pulsante.";
+    if (myPos === 1 && rows.length > 1) msg = "Sei in testa. Per ora.";
+    else if (myPos === 1) msg = "Hai aperto la serata.";
     else if (myPos > 1) {
-      const gap = rows[myPos - 2].count - mine;
-      msg = "Sei " + myPos + "° · ti mancano " + (gap + 1) + " per superare " + rows[myPos - 2].name;
+      const gap = rows[myPos - 2].count - mine + 1;
+      msg = `${myPos}° posto. Te ne servono ${gap} per passare ${rows[myPos - 2].name}.`;
     }
     $("rankLine").textContent = msg;
   }
@@ -288,22 +302,27 @@ function render(rows) {
 
 function flyFrom(btn) {
   const b = btn.getBoundingClientRect();
-  const s = document.createElement("span");
-  s.className = "fly"; s.textContent = "🍢";
+  const s = svgUse("arr", "fly");
   s.style.left = (b.left + b.width / 2) + "px";
-  s.style.top = (b.top - 10) + "px";
-  s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
-  s.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
+  s.style.top = (b.top - 12) + "px";
+  s.style.setProperty("--dx", (Math.random() * 110 - 55) + "px");
+  s.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
   document.body.appendChild(s);
-  setTimeout(() => s.remove(), 850);
+  setTimeout(() => s.remove(), 800);
+}
+
+function flash(msg) {
+  $("meErr").textContent = msg;
+  $("meErr").classList.remove("hidden");
+  clearTimeout(flash.t);
+  flash.t = setTimeout(() => $("meErr").classList.add("hidden"), 3000);
 }
 
 async function add(delta) {
   if (!me) return;
-  $("meErr").classList.add("hidden");
   const el = $("meCount");
   el.textContent = Math.max(0, (+el.textContent || 0) + delta);
-  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
   if (delta > 0) { flyFrom($("addBtn")); if (navigator.vibrate) navigator.vibrate(25); }
   pending++;
   try {
@@ -311,17 +330,14 @@ async function add(delta) {
       method: "POST", headers: H, body: JSON.stringify({ p_name: me, p_delta: delta })
     });
     if (!r.ok) throw new Error();
-  } catch (e) {
-    $("meErr").textContent = "Connessione assente, riprova.";
-    $("meErr").classList.remove("hidden");
-  } finally {
-    pending--;
-  }
+  } catch (e) { flash("Niente connessione, riprova."); }
+  finally { pending--; }
   load();
 }
 
 /* ---------- Pomodori ---------- */
-let lastTomato = null, cooldown = false;
+let cooldown = false;
+const seenKey = () => "arrosticini_seen_" + me;
 
 async function throwTomato(target, btn) {
   if (!me || cooldown) return;
@@ -329,14 +345,12 @@ async function throwTomato(target, btn) {
   document.querySelectorAll(".tomato-btn").forEach(b => b.disabled = true);
   setTimeout(() => { cooldown = false; document.querySelectorAll(".tomato-btn").forEach(b => b.disabled = false); }, 2000);
 
-  // animazione: il pomodoro parte dal pulsante +1 e vola verso la riga
   const from = $("addBtn").getBoundingClientRect(), to = btn.getBoundingClientRect();
-  const t = document.createElement("span");
-  t.className = "throw"; t.textContent = "🍅";
-  t.style.transform = `translate(${from.left + from.width / 2 - 20}px, ${from.top - 20}px)`;
+  const t = svgUse("tom", "throw");
+  t.style.transform = `translate(${from.left + from.width / 2 - 19}px, ${from.top - 19}px)`;
   document.body.appendChild(t);
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    t.style.transform = `translate(${to.left}px, ${to.top}px) rotate(540deg) scale(.7)`;
+    t.style.transform = `translate(${to.left + 2}px, ${to.top + 2}px) rotate(540deg)`;
   }));
   setTimeout(() => {
     t.remove();
@@ -353,79 +367,94 @@ async function throwTomato(target, btn) {
       const j = await r.json().catch(() => ({}));
       throw new Error(j.message || "Pomodoro non partito, riprova.");
     }
-  } catch (e) {
-    $("meErr").textContent = e.message || "Pomodoro non partito, riprova.";
-    $("meErr").classList.remove("hidden");
-    setTimeout(() => $("meErr").classList.add("hidden"), 2500);
-  }
+  } catch (e) { flash(e.message || "Pomodoro non partito, riprova."); }
 }
 
 function splatSvg() {
-  // macchia irregolare generata a caso, più schizzi e semi
   const pts = [], n = 18;
   for (let i = 0; i < n; i++) {
     const a = i / n * Math.PI * 2, r = 30 + Math.random() * 14 + (i % 3 === 0 ? 10 : 0);
     pts.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r]);
   }
-  let d = "";
-  for (let i = 0; i < n; i++) {
-    const p = pts[i], q = pts[(i + 1) % n];
-    const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
-    d += (i === 0 ? `M${mx},${my}` : "") + ` Q${q[0]},${q[1]} ${(q[0] + pts[(i + 2) % n][0]) / 2},${(q[1] + pts[(i + 2) % n][1]) / 2}`;
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let m0 = mid(pts[0], pts[1]), d = `M${m0[0]},${m0[1]}`;
+  for (let i = 1; i <= n; i++) {
+    const p = pts[i % n], m = mid(p, pts[(i + 1) % n]);
+    d += ` Q${p[0]},${p[1]} ${m[0]},${m[1]}`;
   }
-  let drops = "";
+  let extra = "";
   for (let i = 0; i < 14; i++) {
     const a = Math.random() * Math.PI * 2, r = 42 + Math.random() * 10;
-    drops += `<circle cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" r="${1 + Math.random() * 3}" fill="url(#tg)"/>`;
+    extra += `<circle cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" r="${1 + Math.random() * 3}" fill="#c8261a"/>`;
   }
-  let seeds = "";
   for (let i = 0; i < 16; i++) {
-    const a = Math.random() * Math.PI * 2, r = Math.random() * 22;
-    seeds += `<ellipse cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" rx=".5" ry=".3" fill="#ffe08a" opacity=".85" transform="rotate(${Math.random() * 180} ${50 + Math.cos(a) * r} ${50 + Math.sin(a) * r})"/>`;
+    const a = Math.random() * Math.PI * 2, r = Math.random() * 22, x = 50 + Math.cos(a) * r, y = 50 + Math.sin(a) * r;
+    extra += `<ellipse cx="${x}" cy="${y}" rx=".5" ry=".3" fill="#ffe08a" opacity=".85" transform="rotate(${Math.random() * 180} ${x} ${y})"/>`;
   }
-  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+  return `<svg class="blob" viewBox="0 0 100 100" aria-hidden="true">
     <defs><radialGradient id="tg" cx="45%" cy="40%" r="60%">
-      <stop offset="0" stop-color="#ff5a3c"/><stop offset=".6" stop-color="#e0261b"/><stop offset="1" stop-color="#a8120c"/>
+      <stop offset="0" stop-color="#e8432a"/><stop offset=".7" stop-color="#cf2a1b"/><stop offset="1" stop-color="#9e140c"/>
     </radialGradient></defs>
-    <path d="${d} Z" fill="url(#tg)"/>${drops}${seeds}
-    <ellipse cx="44" cy="40" rx="7" ry="3.5" fill="#fff" opacity=".1" transform="rotate(-25 44 40)"/>
-  </svg>`;
+    <path d="${d} Z" fill="url(#tg)"/>${extra}</svg>`;
 }
 
-function showSplat(fromName) {
+const splatQueue = [];
+let splatBusy = false;
+function queueSplat(fromName) {
+  splatQueue.push(fromName);
+  if (!splatBusy) nextSplat();
+}
+function nextSplat() {
+  const fromName = splatQueue.shift();
+  if (fromName === undefined) { splatBusy = false; return; }
+  splatBusy = true;
   const o = document.createElement("div");
   o.className = "splat-overlay";
-  o.innerHTML = `<span class="incoming">🍅</span>${splatSvg()}<div class="msg"></div>`;
-  o.querySelector(".msg").innerHTML = "SPLAT! 🍅<small></small>";
-  o.querySelector("small").textContent = fromName + " ti ha tirato un pomodoro!";
+  o.innerHTML = `<svg class="incoming" aria-hidden="true"><use href="#tom"/></svg>${splatSvg()}<div class="msg">Splat!<small></small></div>`;
+  o.querySelector("small").textContent = fromName + " ti ha tirato un pomodoro";
   document.body.appendChild(o);
-  setTimeout(() => o.querySelector(".incoming").remove(), 330);
+  setTimeout(() => { const i = o.querySelector(".incoming"); if (i) i.remove(); }, 330);
   setTimeout(() => { if (navigator.vibrate) navigator.vibrate([60, 40, 120]); }, 300);
-  setTimeout(() => o.classList.add("leaving"), 2000);
-  setTimeout(() => o.remove(), 2650);
+  setTimeout(() => o.classList.add("leaving"), 2300);
+  setTimeout(() => { o.remove(); nextSplat(); }, 2950);
 }
 
+let polling = false;
 async function pollTomatoes() {
-  if (!me || document.hidden) return;
+  if (!me || polling) return;
+  polling = true;
   const who = me;
   try {
     const name = encodeURIComponent(who);
-    if (lastTomato === null) {
-      // all'avvio non mostrare i pomodori vecchi
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/arrosticini_tomatoes?select=id&to_name=eq.${name}&order=id.desc&limit=1`, { headers: H });
-      if (!r.ok) return;
+    let seen = store.get(seenKey());
+    if (seen === null) {
+      // primo accesso con questo nome: parti dall'ultimo pomodoro esistente
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/arrosticini_tomatoes?select=id&to_name=eq.${name}&order=id.desc&limit=1`, { headers: H, cache: "no-store" });
+      if (!r.ok || who !== me) return;
       const rows = await r.json();
-      if (who === me) lastTomato = rows.length ? rows[0].id : 0;
+      store.set(seenKey(), String(rows.length ? rows[0].id : 0));
       return;
     }
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/arrosticini_tomatoes?select=id,from_name&to_name=eq.${name}&id=gt.${lastTomato}&order=id.asc&limit=5`, { headers: H });
+    // se la pagina è in secondo piano aspetta: li mostriamo quando torni
+    if (document.hidden) return;
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/arrosticini_tomatoes?select=id,from_name&to_name=eq.${name}&id=gt.${+seen || 0}&order=id.asc&limit=20`, { headers: H, cache: "no-store" });
     if (!r.ok || who !== me) return;
     const rows = await r.json();
-    rows.forEach((t, i) => {
-      lastTomato = Math.max(lastTomato, t.id);
-      setTimeout(() => showSplat(t.from_name), i * 2700);
-    });
-  } catch (e) { /* riprova */ }
+    if (!rows.length) return;
+    store.set(seenKey(), String(rows[rows.length - 1].id));
+    rows.slice(-3).forEach(t => queueSplat(t.from_name));
+  } catch (e) {
+  } finally { polling = false; }
+}
+
+/* Ricarica da sola quando pubblico una nuova versione (GitHub tiene in cache la pagina) */
+async function checkUpdate() {
+  if (document.hidden || splatBusy) return;
+  try {
+    const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" });
+    const m = (await r.text()).match(/<meta name="build" content="([^"]+)"/);
+    if (m && m[1] !== BUILD) location.reload();
+  } catch (e) {}
 }
 
 $("loginForm").addEventListener("submit", e => {
@@ -433,24 +462,25 @@ $("loginForm").addEventListener("submit", e => {
   const v = $("nameInput").value.trim().replace(/\s+/g, " ");
   if (!v) return;
   me = v.slice(0, 30);
-  lastTomato = null;
-  try { localStorage.setItem("arrosticini_name", me); } catch (e) {}
+  store.set("arrosticini_name", me);
   $("nameInput").blur();
-  show(); load();
+  show(); load(); pollTomatoes();
 });
 $("changeBtn").addEventListener("click", () => {
   me = null;
-  lastTomato = null;
-  try { localStorage.removeItem("arrosticini_name"); } catch (e) {}
+  store.del("arrosticini_name");
   show(); load();
 });
 $("addBtn").addEventListener("click", () => add(1));
 $("undoBtn").addEventListener("click", () => add(-1));
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { load(); pollTomatoes(); checkUpdate(); }
+});
 
 show(); load(); pollTomatoes();
 setInterval(() => { if (!document.hidden) load(); }, 3000);
-setInterval(pollTomatoes, 1500);
+setInterval(pollTomatoes, 1200);
+setInterval(checkUpdate, 30000);
 </script>
 </body>
 </html>
