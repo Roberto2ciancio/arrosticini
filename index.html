@@ -3,152 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="2026-12-16-4">
-<title>Arrosticini · Intellitronika</title>
-<meta name="theme-color" content="#f3ead9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)">
+<meta name="build" content="2026-12-16-5">
+<title>Conta Arrosticini</title>
+<meta name="theme-color" content="#fff7ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Arrosticini">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-45 32 32)'%3E%3Crect x='2' y='30.5' width='60' height='3' rx='1.5' fill='%23c9a06a'/%3E%3Crect x='14' y='25' width='8' height='14' rx='1.5' fill='%237a3317'/%3E%3Crect x='22.5' y='26' width='4' height='12' rx='1' fill='%23efd6ad'/%3E%3Crect x='27' y='25' width='8' height='14' rx='1.5' fill='%238c3c1b'/%3E%3Crect x='35.5' y='25' width='8' height='14' rx='1.5' fill='%237a3317'/%3E%3Crect x='44' y='26' width='4' height='12' rx='1' fill='%23efd6ad'/%3E%3Crect x='48.5' y='25' width='7' height='14' rx='1.5' fill='%238c3c1b'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f3ead9; --sheet: #fbf6ec; --ink: #1f1915; --soft: #6f6258;
-    --rule: #1f1915; --hair: #d9ccb6;
-    --red: #c8361f; --red-dark: #8f2412;
-    --meat: #7a3317; --fat: #efd6ad; --wood: #c9a06a;
-    --mine: #f6dcc9;
+    --bg: #fff7ef; --bg-2: #ffe9d6;
+    --card: rgba(255,255,255,.82); --ink: #2a1a10; --muted: #8b7262;
+    --line: rgba(120,70,30,.12);
+    --fire-1: #ff9a3c; --fire-2: #f0542a; --fire-3: #b8261a; --fire-shadow: #7d1b10;
+    --gold: #f2b632; --silver: #b9c2cc; --bronze: #d08a52;
+    --mine: rgba(240,84,42,.10);
+    --radius: 22px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #1c1714; --sheet: #26201b; --ink: #f1e7d8; --soft: #a99a8a;
-      --rule: #f1e7d8; --hair: #3d342d; --mine: #3b2419;
+      --bg: #17110d; --bg-2: #2a1810;
+      --card: rgba(40,28,21,.85); --ink: #f8ece2; --muted: #b59c8a;
+      --line: rgba(255,200,160,.10); --mine: rgba(255,154,60,.14);
     }
     .logo { filter: invert(1); }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; }
-  body { background: var(--paper); color: var(--ink);
-    font-family: "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 100;
-    -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
-  main { max-width: 500px; margin: 0 auto;
-    padding: calc(14px + env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom)); }
-  body.no-bar main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
-  .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -.15em; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--bg-2), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  main {
+    max-width: 520px; margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(150px + env(safe-area-inset-bottom));
+  }
+  body.no-bar main { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+  .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; }
 
-  header { padding: 6px 0 14px; border-bottom: 3px solid var(--rule); margin-bottom: 18px;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-  .logo { width: 140px; height: auto; display: block; margin-bottom: 14px; }
-  h1 { margin: 0; font-size: clamp(2.3rem, 12vw, 3.2rem); line-height: .88; font-weight: 900;
-    font-stretch: 70%; font-variation-settings: "wdth" 66; text-transform: uppercase; letter-spacing: -.01em; }
-  .stamp { flex: none; width: 66px; height: 66px; color: var(--ink); }
+  header { text-align: center; margin: 8px 0 20px; }
+  .logo { display: block; width: 180px; max-width: 60%; height: auto; margin: 0 auto 18px; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); font-weight: 900; margin: 0; letter-spacing: -.02em; line-height: 1.05; }
+  h1 span { background: linear-gradient(90deg, var(--fire-1), var(--fire-2) 60%, var(--fire-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--muted); margin: 6px 0 0; font-size: 1rem; }
 
-  .box { background: var(--sheet); border: 2px solid var(--rule); border-radius: 6px;
-    padding: 18px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -18px rgba(120,50,10,.35); }
 
-  label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 1.05rem; }
-  input { width: 100%; font: inherit; font-size: 1.15rem; padding: 14px; border-radius: 4px;
-    border: 2px solid var(--rule); background: var(--paper); color: var(--ink); outline: none; }
-  input:focus { border-color: var(--red); }
-  button { font: inherit; cursor: pointer; touch-action: manipulation; color: inherit; }
-  .primary { width: 100%; margin-top: 12px; padding: 15px; font-size: 1.1rem; font-weight: 800;
-    border: 2px solid var(--rule); border-radius: 4px; background: var(--red); color: #fff;
-    box-shadow: 3px 3px 0 var(--rule); }
-  .primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--rule); }
-  .hint { color: var(--soft); font-size: .92rem; margin: 10px 0 0; }
+  label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 1.05rem; }
+  input { width: 100%; font: inherit; font-size: 1.15rem; padding: 15px 16px; border-radius: 14px;
+    border: 2px solid var(--line); background: var(--bg); color: var(--ink); outline: none;
+    transition: border-color .15s; }
+  input:focus { border-color: var(--fire-2); }
+  button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
+  .primary { width: 100%; margin-top: 12px; padding: 16px; font-size: 1.15rem; font-weight: 800;
+    border-radius: 14px; color: #fff; background: linear-gradient(180deg, var(--fire-1), var(--fire-2)); }
+  .primary:active { filter: brightness(.95); }
 
+  .me { text-align: center; padding: 22px 20px 20px; position: relative; overflow: hidden; }
   .me-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .who-am-i { min-width: 0; font-size: 1.15rem; font-weight: 800; overflow: hidden;
-    text-overflow: ellipsis; white-space: nowrap; }
-  .link { flex: none; background: none; border: 0; color: var(--soft); text-decoration: underline;
-    text-underline-offset: 3px; font-size: .92rem; padding: 6px 0; }
-  .score { display: flex; align-items: baseline; gap: 12px; margin: 10px 0 2px; }
-  .big { font-size: clamp(5.2rem, 30vw, 7.5rem); font-weight: 900; line-height: .85;
-    font-variation-settings: "wdth" 62; font-variant-numeric: tabular-nums; color: var(--red); }
-  .big-label { font-weight: 700; color: var(--soft); line-height: 1.2; }
-  .rank-line { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--hair);
-    font-weight: 600; min-height: 1.3em; }
-  .err { color: var(--red); margin: 10px 0 0; font-weight: 700; }
+  .hello { font-size: 1rem; color: var(--muted); text-align: left; min-width: 0; }
+  .hello b { display: block; color: var(--ink); font-size: 1.25rem; font-weight: 800;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ghost { flex: none; background: transparent; color: var(--muted); border: 1px solid var(--line);
+    padding: 8px 12px; border-radius: 999px; font-size: .9rem; }
+  .big { font-size: clamp(5rem, 28vw, 7.5rem); font-weight: 900; line-height: 1; margin: 18px 0 2px;
+    font-variant-numeric: tabular-nums; letter-spacing: -.04em;
+    background: linear-gradient(180deg, var(--fire-1), var(--fire-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .big-label { color: var(--muted); font-size: 1rem; }
+  .rank-line { margin-top: 14px; font-weight: 600; min-height: 1.4em; }
+  .err { color: var(--fire-2); text-align: center; margin: 10px 0 0; font-weight: 600; }
 
-  h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
-    letter-spacing: .06em; display: flex; justify-content: space-between; align-items: baseline; }
-  h2 small { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--soft); font-size: .95rem; }
-  ol { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-top: 1px solid var(--hair); }
-  li:first-child { border-top: 0; }
-  li .pos { width: 26px; flex: none; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--soft);
-    font-variation-settings: "wdth" 70; font-size: 1.15rem; }
-  li:first-child .pos { color: var(--red); }
-  li .who { flex: 1; min-width: 0; }
-  li .who span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
-  li .skewers { display: block; height: 4px; margin-top: 5px; border-radius: 2px; background: var(--meat);
-    opacity: .8; transition: width .5s ease; min-width: 4px; }
-  li .n { font-weight: 900; font-size: 1.35rem; font-variant-numeric: tabular-nums;
-    font-variation-settings: "wdth" 70; }
-  li.mine { background: var(--mine); border-radius: 4px; }
-  li.mine .who span::after { content: " · tu"; color: var(--soft); font-weight: 500; }
-  .empty { color: var(--soft); margin: 10px 0 4px; }
+  h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 12px; display: flex;
+    justify-content: space-between; align-items: baseline; }
+  h2 small { color: var(--muted); font-weight: 600; font-size: .95rem; }
+  ol { list-style: none; padding: 0; margin: 0; }
+  li { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 10px;
+    border-radius: 14px; margin-top: 6px; overflow: hidden; }
+  li .bar { position: absolute; inset: 0 auto 0 0; background: var(--mine); border-radius: 14px;
+    transition: width .5s cubic-bezier(.2,.8,.2,1); z-index: 0; }
+  li > :not(.bar) { position: relative; z-index: 1; }
+  li .pos { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    font-weight: 800; font-size: .95rem; color: var(--muted); background: var(--line); }
+  li:nth-child(1) .pos { background: var(--gold); color: #5a3d00; }
+  li:nth-child(2) .pos { background: var(--silver); color: #2f3a45; }
+  li:nth-child(3) .pos { background: var(--bronze); color: #4a2408; }
+  li .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-weight: 600; font-size: 1.05rem; }
+  li .n { font-weight: 900; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  li.mine { outline: 2px solid var(--fire-2); outline-offset: -2px; }
+  li.mine .who::after { content: " (tu)"; color: var(--muted); font-weight: 400; }
+  .empty { color: var(--muted); text-align: center; margin: 14px 0 6px; }
 
-  .tomato-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--rule);
-    background: var(--sheet); display: grid; place-items: center; padding: 0; }
-  .tomato-btn svg { width: 24px; height: 24px; }
-  .tomato-btn:active { transform: scale(.88); }
-  .tomato-btn:disabled { opacity: .35; }
-  li.hit { animation: shake .4s; }
-  @keyframes shake { 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
-
-  .bar-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--paper);
-    border-top: 3px solid var(--rule); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
-  .bar-inner { max-width: 500px; margin: 0 auto; display: flex; gap: 10px; }
-  .undo { flex: none; width: 64px; border: 2px solid var(--rule); border-radius: 4px; background: var(--sheet);
-    font-weight: 900; font-size: 1.2rem; }
-  .undo:active { transform: translate(1px, 1px); }
+  .bar-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, var(--bg) 35%); }
+  .bar-inner { max-width: 520px; margin: 0 auto; display: flex; gap: 10px; align-items: stretch; }
+  .undo { flex: none; width: 68px; border-radius: 20px; background: var(--card); color: var(--muted);
+    border: 1px solid var(--line); font-size: 1.3rem; font-weight: 800;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .undo:active { transform: scale(.96); }
   .count-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 18px 12px; border: 2px solid var(--rule); border-radius: 4px; background: var(--red); color: #fff;
-    font-size: 1.3rem; font-weight: 900; text-transform: uppercase; letter-spacing: .02em;
-    font-variation-settings: "wdth" 80; box-shadow: 4px 4px 0 var(--rule);
-    user-select: none; -webkit-user-select: none; }
-  .count-btn svg { width: 34px; height: 34px; }
-  .count-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--rule); }
+    padding: 20px 16px; border-radius: 20px; color: #fff;
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem); font-weight: 900; letter-spacing: .01em;
+    background: linear-gradient(180deg, var(--fire-1), var(--fire-2) 55%, var(--fire-3));
+    box-shadow: 0 7px 0 var(--fire-shadow), 0 16px 30px -10px rgba(200,60,20,.6);
+    transition: transform .06s, box-shadow .06s; user-select: none; -webkit-user-select: none; }
+  .count-btn svg { width: 36px; height: 36px; flex: none; }
+  .count-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--fire-shadow), 0 8px 18px -10px rgba(200,60,20,.6); }
 
   .hidden { display: none !important; }
-  .bump { animation: bump .22s ease-out; }
-  @keyframes bump { 45% { transform: translateY(-6px); } }
-  .fly { position: fixed; z-index: 20; pointer-events: none; width: 44px; height: 44px;
-    animation: fly .75s ease-out forwards; }
+  .pop { animation: pop .28s ease-out; }
+  @keyframes pop { 40% { transform: scale(1.12); } }
+
+  .fly { position: fixed; z-index: 20; pointer-events: none; width: 46px; height: 46px;
+    animation: fly .8s ease-out forwards; }
   @keyframes fly {
-    from { opacity: 1; transform: translate(-50%, 0) rotate(0); }
-    to { opacity: 0; transform: translate(calc(-50% + var(--dx)), -170px) rotate(var(--rot)); }
+    0% { opacity: 1; transform: translate(-50%, 0) scale(.8) rotate(0); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -180px) scale(1.3) rotate(var(--rot)); }
   }
-  .throw { position: fixed; z-index: 30; pointer-events: none; left: 0; top: 0; width: 38px; height: 38px;
-    transition: transform .45s cubic-bezier(.3,.1,.5,1); }
+
+  .tomato-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.35rem;
+    background: var(--card); border: 1px solid var(--line); display: grid; place-items: center;
+    transition: transform .1s; }
+  .tomato-btn:active { transform: scale(.85); }
+  .tomato-btn:disabled { opacity: .4; }
+  li.hit { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  .throw { position: fixed; z-index: 30; pointer-events: none; font-size: 2.4rem; left: 0; top: 0;
+    transition: transform .45s cubic-bezier(.3,.1,.5,1); will-change: transform; }
 
   .splat-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
     overflow: hidden; touch-action: none; }
-  .splat-overlay .incoming { position: absolute; left: 50%; top: 50%; width: 90px; height: 90px;
+  .splat-overlay .incoming { position: absolute; left: 50%; top: 50%; font-size: 5rem;
     animation: incoming .32s cubic-bezier(.5,0,1,.6) forwards; }
   @keyframes incoming {
-    from { transform: translate(-50%, -50%) translateY(-70vh) scale(.5) rotate(-140deg); }
-    to   { transform: translate(-50%, -50%) scale(2.4) rotate(0); }
+    from { transform: translate(-50%, -50%) translateY(-70vh) scale(.4) rotate(-120deg); }
+    to   { transform: translate(-50%, -50%) scale(2.2) rotate(0); }
   }
   .splat-overlay .blob { position: absolute; width: 170vmax; height: 170vmax; left: 50%; top: 50%;
     transform: translate(-50%, -50%) scale(0); opacity: 0;
     animation: splat .35s .3s cubic-bezier(.2,1.6,.4,1) forwards; }
   @keyframes splat { to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
   .splat-overlay .msg { position: relative; z-index: 2; color: #fff; text-align: center; padding: 0 24px;
-    font-weight: 900; font-size: clamp(2.6rem, 15vw, 4rem); line-height: .95; text-transform: uppercase;
-    font-variation-settings: "wdth" 66; opacity: 0; animation: msg .25s .5s forwards; }
-  .splat-overlay .msg small { display: block; font-size: .38em; font-weight: 700; margin-top: 10px;
-    text-transform: none; font-variation-settings: "wdth" 100; line-height: 1.25; }
+    font-weight: 900; font-size: clamp(2.2rem, 12vw, 3.4rem); line-height: 1.1;
+    text-shadow: 0 3px 0 rgba(90,0,0,.5); opacity: 0; animation: msg .25s .5s forwards; }
+  .splat-overlay .msg small { display: block; font-size: .55em; font-weight: 600; margin-top: 8px; opacity: .9; }
   @keyframes msg { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
   .splat-overlay.leaving { animation: drip .6s ease-in forwards; }
   @keyframes drip { to { transform: translateY(40vh) scaleY(1.4); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .fly, .bump { animation: none; } .fly { display: none; } }
-
-  footer { color: var(--soft); font-size: .85rem; text-align: center; }
+  @media (prefers-reduced-motion: reduce) {
+    .pop, .fly { animation: none; } .fly { display: none; }
+  }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 8px; }
 </style>
 </head>
 <body class="no-bar">
@@ -166,57 +186,47 @@
             stroke="#3e1709" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
     </g>
   </symbol>
-  <symbol id="tom" viewBox="0 0 32 32">
-    <ellipse cx="16" cy="18" rx="13" ry="11.5" fill="#d8321f"/>
-    <ellipse cx="11" cy="14" rx="3.5" ry="2" fill="#fff" opacity=".25" transform="rotate(-30 11 14)"/>
-    <path d="M16 7.5l2.4-3.2.4 3.6 3.6-.8-2.6 2.8 3 1.6-3.8.4L16 9.5l-3 2.4-3.8-.4 3-1.6-2.6-2.8 3.6.8.4-3.6z" fill="#3f8a2e"/>
-  </symbol>
 </svg>
 
 <main>
   <header>
-    <div>
-      <img class="logo" src="logo.png" alt="Intellitronika" width="256" height="35">
-      <h1>Conta<br>arrosticini</h1>
-    </div>
-    <svg class="stamp" aria-hidden="true"><use href="#arr"/></svg>
+    <img class="logo" src="logo.png" alt="Intellitronika" width="256" height="35">
+    <h1>Conta <span>Arrosticini</span> <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></h1>
+    <p class="sub">Chi ne mangia di più?</p>
   </header>
 
-  <section id="login" class="box">
+  <section id="login" class="card">
     <form id="loginForm">
-      <label for="nameInput">Nome</label>
+      <label for="nameInput">Come ti chiami?</label>
       <input id="nameInput" maxlength="30" autocomplete="nickname" autocapitalize="words"
-             enterkeyhint="go" placeholder="Come ti chiamano a tavola" required>
-      <button class="primary" type="submit">Entra</button>
-      <p class="hint">Usa sempre lo stesso nome: è quello che vedono gli altri in classifica.</p>
+             enterkeyhint="go" placeholder="es. Roberto" required>
+      <button class="primary" type="submit">Inizia a contare</button>
     </form>
   </section>
 
-  <section id="counter" class="box hidden">
+  <section id="counter" class="card me hidden">
     <div class="me-top">
-      <div class="who-am-i" id="meName"></div>
-      <button class="link" id="changeBtn" type="button">non sono io</button>
+      <div class="hello">Ciao<b id="meName"></b></div>
+      <button class="ghost" id="changeBtn" type="button">Cambia nome</button>
     </div>
-    <div class="score">
-      <div class="big" id="meCount">0</div>
-      <div class="big-label">arrosticini<br>finora</div>
-    </div>
-    <p class="rank-line" id="rankLine"></p>
+    <div class="big" id="meCount">0</div>
+    <div class="big-label">arrosticini mangiati</div>
+    <div class="rank-line" id="rankLine"></div>
     <p class="err hidden" id="meErr"></p>
   </section>
 
-  <section class="box">
+  <section class="card">
     <h2>Classifica <small id="total"></small></h2>
     <ol id="board"></ol>
-    <p class="empty" id="boardEmpty">Nessuno ha ancora iniziato.</p>
+    <p class="empty" id="boardEmpty">Ancora nessun arrosticino… la brace è pronta 🔥</p>
   </section>
-  <footer>Tocca il pomodoro accanto a un nome per tirarglielo.</footer>
+  <footer>Si aggiorna in automatico · tocca 🍅 per tirare un pomodoro</footer>
 </main>
 
 <div class="bar-bottom hidden" id="actions">
   <div class="bar-inner">
     <button class="undo" id="undoBtn" type="button" aria-label="Togli un arrosticino">−1</button>
-    <button class="count-btn" id="addBtn" type="button"><svg aria-hidden="true"><use href="#arr"/></svg>Uno in più</button>
+    <button class="count-btn" id="addBtn" type="button">+1 Arrosticino <svg aria-hidden="true"><use href="#arr"/></svg></button>
   </div>
 </div>
 
@@ -231,14 +241,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
-const svgUse = (id, cls) => {
-  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  if (cls) s.setAttribute("class", cls);
-  s.innerHTML = `<use href="#${id}"/>`;
-  return s;
-};
 
-let me = store.get("arrosticini_name"), pending = 0;
+let me = store.get("arrosticini_name"), pending = 0, cooldown = false;
 
 function show() {
   $("login").classList.toggle("hidden", !!me);
@@ -269,16 +273,15 @@ function render(rows) {
     if (isMe) { myPos = i + 1; mine = r.count; }
     const li = document.createElement("li");
     if (isMe) li.className = "mine";
-    li.innerHTML = '<span class="pos"></span><span class="who"><span></span><i class="skewers"></i></span><span class="n"></span>';
-    li.querySelector(".pos").textContent = i + 1;
-    li.querySelector(".who span").textContent = r.name;
-    li.querySelector(".skewers").style.width = (r.count / max * 100) + "%";
-    li.querySelector(".n").textContent = r.count;
+    li.innerHTML = '<span class="bar"></span><span class="pos"></span><span class="who"></span><span class="n"></span>';
+    li.children[0].style.width = Math.max(6, r.count / max * 100) + "%";
+    li.children[1].textContent = i + 1;
+    li.children[2].textContent = r.name;
+    li.children[3].textContent = r.count;
     if (me && !isMe) {
       const t = document.createElement("button");
-      t.type = "button"; t.className = "tomato-btn";
+      t.type = "button"; t.className = "tomato-btn"; t.textContent = "🍅";
       t.setAttribute("aria-label", "Tira un pomodoro a " + r.name);
-      t.appendChild(svgUse("tom"));
       t.disabled = cooldown;
       t.addEventListener("click", () => throwTomato(r.name, t));
       li.appendChild(t);
@@ -286,15 +289,15 @@ function render(rows) {
     board.appendChild(li);
   });
   $("boardEmpty").classList.toggle("hidden", rows.length > 0);
-  $("total").textContent = total ? total + " in totale" : "";
+  $("total").textContent = total ? "totale: " + total : "";
   if (me) {
     $("meCount").textContent = mine;
-    let msg = "Ogni volta che ne finisci uno, premi il pulsante.";
-    if (myPos === 1 && rows.length > 1) msg = "Sei in testa. Per ora.";
-    else if (myPos === 1) msg = "Hai aperto la serata.";
+    let msg = "Premi il pulsante a ogni arrosticino!";
+    if (myPos === 1 && rows.length > 1) msg = "👑 Sei in testa alla classifica!";
+    else if (myPos === 1) msg = "🔥 Hai aperto le danze!";
     else if (myPos > 1) {
-      const gap = rows[myPos - 2].count - mine + 1;
-      msg = `${myPos}° posto. Te ne servono ${gap} per passare ${rows[myPos - 2].name}.`;
+      const gap = rows[myPos - 2].count - mine;
+      msg = "Sei " + myPos + "° · ti mancano " + (gap + 1) + " per superare " + rows[myPos - 2].name;
     }
     $("rankLine").textContent = msg;
   }
@@ -302,13 +305,15 @@ function render(rows) {
 
 function flyFrom(btn) {
   const b = btn.getBoundingClientRect();
-  const s = svgUse("arr", "fly");
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("class", "fly");
+  s.innerHTML = '<use href="#arr"/>';
   s.style.left = (b.left + b.width / 2) + "px";
-  s.style.top = (b.top - 12) + "px";
-  s.style.setProperty("--dx", (Math.random() * 110 - 55) + "px");
-  s.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+  s.style.top = (b.top - 10) + "px";
+  s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+  s.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
   document.body.appendChild(s);
-  setTimeout(() => s.remove(), 800);
+  setTimeout(() => s.remove(), 850);
 }
 
 function flash(msg) {
@@ -322,7 +327,7 @@ async function add(delta) {
   if (!me) return;
   const el = $("meCount");
   el.textContent = Math.max(0, (+el.textContent || 0) + delta);
-  el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
   if (delta > 0) { flyFrom($("addBtn")); if (navigator.vibrate) navigator.vibrate(25); }
   pending++;
   try {
@@ -330,13 +335,12 @@ async function add(delta) {
       method: "POST", headers: H, body: JSON.stringify({ p_name: me, p_delta: delta })
     });
     if (!r.ok) throw new Error();
-  } catch (e) { flash("Niente connessione, riprova."); }
+  } catch (e) { flash("Connessione assente, riprova."); }
   finally { pending--; }
   load();
 }
 
 /* ---------- Pomodori ---------- */
-let cooldown = false;
 const seenKey = () => "arrosticini_seen_" + me;
 
 async function throwTomato(target, btn) {
@@ -346,11 +350,12 @@ async function throwTomato(target, btn) {
   setTimeout(() => { cooldown = false; document.querySelectorAll(".tomato-btn").forEach(b => b.disabled = false); }, 2000);
 
   const from = $("addBtn").getBoundingClientRect(), to = btn.getBoundingClientRect();
-  const t = svgUse("tom", "throw");
-  t.style.transform = `translate(${from.left + from.width / 2 - 19}px, ${from.top - 19}px)`;
+  const t = document.createElement("span");
+  t.className = "throw"; t.textContent = "🍅";
+  t.style.transform = `translate(${from.left + from.width / 2 - 20}px, ${from.top - 20}px)`;
   document.body.appendChild(t);
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    t.style.transform = `translate(${to.left + 2}px, ${to.top + 2}px) rotate(540deg)`;
+    t.style.transform = `translate(${to.left}px, ${to.top}px) rotate(540deg) scale(.7)`;
   }));
   setTimeout(() => {
     t.remove();
@@ -377,7 +382,8 @@ function splatSvg() {
     pts.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r]);
   }
   const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  let m0 = mid(pts[0], pts[1]), d = `M${m0[0]},${m0[1]}`;
+  const m0 = mid(pts[0], pts[1]);
+  let d = `M${m0[0]},${m0[1]}`;
   for (let i = 1; i <= n; i++) {
     const p = pts[i % n], m = mid(p, pts[(i + 1) % n]);
     d += ` Q${p[0]},${p[1]} ${m[0]},${m[1]}`;
@@ -385,7 +391,7 @@ function splatSvg() {
   let extra = "";
   for (let i = 0; i < 14; i++) {
     const a = Math.random() * Math.PI * 2, r = 42 + Math.random() * 10;
-    extra += `<circle cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" r="${1 + Math.random() * 3}" fill="#c8261a"/>`;
+    extra += `<circle cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" r="${1 + Math.random() * 3}" fill="url(#tg)"/>`;
   }
   for (let i = 0; i < 16; i++) {
     const a = Math.random() * Math.PI * 2, r = Math.random() * 22, x = 50 + Math.cos(a) * r, y = 50 + Math.sin(a) * r;
@@ -393,9 +399,11 @@ function splatSvg() {
   }
   return `<svg class="blob" viewBox="0 0 100 100" aria-hidden="true">
     <defs><radialGradient id="tg" cx="45%" cy="40%" r="60%">
-      <stop offset="0" stop-color="#e8432a"/><stop offset=".7" stop-color="#cf2a1b"/><stop offset="1" stop-color="#9e140c"/>
+      <stop offset="0" stop-color="#ff5a3c"/><stop offset=".6" stop-color="#e0261b"/><stop offset="1" stop-color="#a8120c"/>
     </radialGradient></defs>
-    <path d="${d} Z" fill="url(#tg)"/>${extra}</svg>`;
+    <path d="${d} Z" fill="url(#tg)"/>${extra}
+    <ellipse cx="44" cy="40" rx="7" ry="3.5" fill="#fff" opacity=".1" transform="rotate(-25 44 40)"/>
+  </svg>`;
 }
 
 const splatQueue = [];
@@ -410,8 +418,8 @@ function nextSplat() {
   splatBusy = true;
   const o = document.createElement("div");
   o.className = "splat-overlay";
-  o.innerHTML = `<svg class="incoming" aria-hidden="true"><use href="#tom"/></svg>${splatSvg()}<div class="msg">Splat!<small></small></div>`;
-  o.querySelector("small").textContent = fromName + " ti ha tirato un pomodoro";
+  o.innerHTML = `<span class="incoming">🍅</span>${splatSvg()}<div class="msg">SPLAT! 🍅<small></small></div>`;
+  o.querySelector("small").textContent = fromName + " ti ha tirato un pomodoro!";
   document.body.appendChild(o);
   setTimeout(() => { const i = o.querySelector(".incoming"); if (i) i.remove(); }, 330);
   setTimeout(() => { if (navigator.vibrate) navigator.vibrate([60, 40, 120]); }, 300);
@@ -426,7 +434,7 @@ async function pollTomatoes() {
   const who = me;
   try {
     const name = encodeURIComponent(who);
-    let seen = store.get(seenKey());
+    const seen = store.get(seenKey());
     if (seen === null) {
       // primo accesso con questo nome: parti dall'ultimo pomodoro esistente
       const r = await fetch(`${SUPABASE_URL}/rest/v1/arrosticini_tomatoes?select=id&to_name=eq.${name}&order=id.desc&limit=1`, { headers: H, cache: "no-store" });
@@ -435,7 +443,7 @@ async function pollTomatoes() {
       store.set(seenKey(), String(rows.length ? rows[0].id : 0));
       return;
     }
-    // se la pagina è in secondo piano aspetta: li mostriamo quando torni
+    // pagina in secondo piano: aspetta, li mostriamo quando torni
     if (document.hidden) return;
     const r = await fetch(`${SUPABASE_URL}/rest/v1/arrosticini_tomatoes?select=id,from_name&to_name=eq.${name}&id=gt.${+seen || 0}&order=id.asc&limit=20`, { headers: H, cache: "no-store" });
     if (!r.ok || who !== me) return;
@@ -447,7 +455,7 @@ async function pollTomatoes() {
   } finally { polling = false; }
 }
 
-/* Ricarica da sola quando pubblico una nuova versione (GitHub tiene in cache la pagina) */
+/* Ricarica da sola quando esce una nuova versione (GitHub tiene la pagina in cache) */
 async function checkUpdate() {
   if (document.hidden || splatBusy) return;
   try {
