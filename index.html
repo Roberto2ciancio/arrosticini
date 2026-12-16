@@ -19,6 +19,8 @@
   body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
+  .logo { display: block; width: 200px; max-width: 70%; height: auto; margin: 0 auto 20px; }
+  @media (prefers-color-scheme: dark) { .logo { filter: invert(1); } }
   h1 { font-size: 1.8rem; margin: 0 0 4px; text-align: center; }
   .sub { text-align: center; color: var(--muted); margin: 0 0 24px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
@@ -58,6 +60,7 @@
 </head>
 <body>
 <main>
+  <img class="logo" src="logo.png" alt="Intellitronika">
   <h1>🍢 Conta Arrosticini</h1>
   <p class="sub">Chi ne mangia di più?</p>
 
