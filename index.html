@@ -165,7 +165,7 @@
     animation: splat .35s .3s cubic-bezier(.2,1.6,.4,1) forwards; }
   @keyframes splat { to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
   .splat-overlay .msg { position: relative; z-index: 2; color: #fff; text-align: center; padding: 0 24px;
-    font-weight: 900; font-size: clamp(1.6rem, 8vw, 2.4rem); line-height: 1.15;
+    font-weight: 900; font-size: clamp(2.2rem, 12vw, 3.4rem); line-height: 1.1;
     text-shadow: 0 3px 0 rgba(90,0,0,.5); opacity: 0; animation: msg .25s .5s forwards; }
   .splat-overlay .msg small { display: block; font-size: .55em; font-weight: 600; margin-top: 8px; opacity: .9; }
   @keyframes msg { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
@@ -381,14 +381,14 @@ function splatSvg() {
   let seeds = "";
   for (let i = 0; i < 16; i++) {
     const a = Math.random() * Math.PI * 2, r = Math.random() * 22;
-    seeds += `<ellipse cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" rx=".9" ry=".55" fill="#ffe08a" opacity=".85" transform="rotate(${Math.random() * 180} ${50 + Math.cos(a) * r} ${50 + Math.sin(a) * r})"/>`;
+    seeds += `<ellipse cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" rx=".5" ry=".3" fill="#ffe08a" opacity=".85" transform="rotate(${Math.random() * 180} ${50 + Math.cos(a) * r} ${50 + Math.sin(a) * r})"/>`;
   }
   return `<svg viewBox="0 0 100 100" aria-hidden="true">
     <defs><radialGradient id="tg" cx="45%" cy="40%" r="60%">
       <stop offset="0" stop-color="#ff5a3c"/><stop offset=".6" stop-color="#e0261b"/><stop offset="1" stop-color="#a8120c"/>
     </radialGradient></defs>
     <path d="${d} Z" fill="url(#tg)"/>${drops}${seeds}
-    <ellipse cx="44" cy="40" rx="9" ry="5" fill="#fff" opacity=".18" transform="rotate(-25 44 40)"/>
+    <ellipse cx="44" cy="40" rx="7" ry="3.5" fill="#fff" opacity=".1" transform="rotate(-25 44 40)"/>
   </svg>`;
 }
 
